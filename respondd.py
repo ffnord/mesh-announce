@@ -51,7 +51,8 @@ def get_handler(providers):
                     response = str.encode(json.dumps(answer))
 
             if response:
-                socket.sendto(response, self.client_address)
+                addr, port, flow, scope = self.client_address
+                socket.sendto(response, (addr, port, 0, ifindex))
 
     return ResponddUDPHandler
 
